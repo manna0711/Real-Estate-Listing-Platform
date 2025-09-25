@@ -1,0 +1,191 @@
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+            <meta charset="utf-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+            <meta name="description" content="">
+            <meta name="author" content="">
+            <title>Admin Dashboard</title>
+            <!-- Custom fonts for this template-->
+            <link href="/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+            <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+            <!-- Custom styles for this template-->
+            <link href="/css/sb-admin-2.min.css" rel="stylesheet">
+            <link href="/css/admin-dashboard.css" rel="stylesheet">
+        </head>
+
+        <body id="page-top">
+            <!-- Page Wrapper -->
+            <div id="wrapper">
+                <!-- Sidebar -->
+                <%- include('../layouts/sidebar') %>
+                <!-- End of Sidebar -->
+                <!-- Content Wrapper -->
+                <div id="content-wrapper" class="d-flex flex-column">
+                    <!-- Main Content -->
+                    <div id="content">
+                        <!-- Topbar -->
+                        <%- include('../layouts/navbar') %>
+                        <!-- End of Topbar -->
+                        <!-- Begin Page Content -->
+                        <div class="container-fluid">
+                            <!-- User Feedback Messages -->
+                            <% if (typeof success !== 'undefined' && success) { %>
+                                <div class="alert alert-success"><%= success %></div>
+                            <% } %>
+                            <% if (typeof error !== 'undefined' && error) { %>
+                                <div class="alert alert-danger"><%= error %></div>
+                            <% } %>
+                            <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                                <h1 class="h3 mb-0 text-gray-800">Admin Dashboard</h1>
+                            </div>
+                                                        <!-- Content Row: Dynamic Stats Cards (from AdminStatsCards.jsx) -->
+                                                                                                                <% const statsConfig = [
+                                                                                                                    { key: 'totalUsers', label: 'Total Users', class: 'admin-stat-primary' },
+                                                                                                                    { key: 'totalAgents', label: 'Total Agents', class: 'admin-stat-success' },
+                                                                                                                    { key: 'totalBuyers', label: 'Total Buyers', class: 'admin-stat-info' },
+                                                                                                                    { key: 'totalProperties', label: 'Total Properties', class: 'admin-stat-warning' },
+                                                                                                                    { key: 'pendingProperties', label: 'Pending Properties', class: 'admin-stat-secondary' },
+                                                                                                                    { key: 'approvedProperties', label: 'Approved Properties', class: 'admin-stat-success' },
+                                                                                                                    { key: 'rejectedProperties', label: 'Rejected Properties', class: 'admin-stat-danger' },
+                                                                                                                    { key: 'pendingAgentRequests', label: 'Pending Agent Requests', class: 'admin-stat-info' },
+                                                                                                                ]; %>
+                                                        <div class="row mb-4">
+                                                            <% statsConfig.forEach(function(stat) { %>
+                                                                <div class="col-12 col-sm-6 col-md-3 mb-3">
+                                                                    <div class="admin-stat-card <%= stat.class %>">
+                                                                        <div class="card-body text-center">
+                                                                            <div class="admin-stat-title">
+                                                                                <% if (stat.key === 'pendingAgentRequests') { %>
+                                                                                    <%= agentRequests ? agentRequests.length : 0 %>
+                                                                                <% } else { %>
+                                                                                    <%= stats && typeof stats[stat.key] !== 'undefined' ? stats[stat.key] : 0 %>
+                                                                                <% } %>
+                                                                            </div>
+                                                                            <div class="admin-stat-label">
+                                                                                <%= stat.label %>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            <% }); %>
+                                                        </div>
+                                                        <!-- Content Row: Recent Activity and Agent Requests -->
+                                                        <div class="row">
+                                                            <!-- Recent Activity: New Users and New Properties -->
+                                                            <div class="col-lg-8 mb-4">
+                                                                <div class="card shadow h-100">
+                                                                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                                                        <h6 class="m-0 font-weight-bold text-primary">Recent Activity</h6>
+                                                                    </div>
+                                                                    <div class="card-body" style="min-height: 250px;">
+                                                                        <div class="row">
+                                                                            <!-- New Users -->
+                                                                            <div class="col-md-6">
+                                                                                <h6 class="font-weight-bold">New Users</h6>
+                                                                                <ul class="list-group list-group-flush">
+                                                                                    <% if (recentUsers && recentUsers.length > 0) { %>
+                                                                                        <% recentUsers.forEach(function(user) { %>
+                                                                                            <li class="list-group-item d-flex align-items-center">
+                                                                                                <span class="badge badge-primary mr-2" style="font-size:1rem; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                                                                                                    <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+                                                                                                </span>
+                                                                                                <div>
+                                                                                                    <div><strong><%= user.name %></strong></div>
+                                                                                                    <div class="text-muted" style="font-size:0.9em;"><%= user.email %></div>
+                                                                                                </div>
+                                                                                                <span class="ml-auto badge badge-info"><%= user.role %></span>
+                                                                                            </li>
+                                                                                        <% }); %>
+                                                                                    <% } else { %>
+                                                                                        <li class="list-group-item text-muted">No recent users.</li>
+                                                                                    <% } %>
+                                                                                </ul>
+                                                                            </div>
+                                                                            <!-- New Properties -->
+                                                                            <div class="col-md-6">
+                                                                                <h6 class="font-weight-bold">New Properties</h6>
+                                                                                <ul class="list-group list-group-flush">
+                                                                                    <% if (recentProperties && recentProperties.length > 0) { %>
+                                                                                        <% recentProperties.forEach(function(property) { %>
+                                                                                            <li class="list-group-item d-flex align-items-center">
+                                                                                                <span class="badge badge-warning mr-2" style="font-size:1rem; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                                                                                                    P
+                                                                                                </span>
+                                                                                                <div>
+                                                                                                    <div><strong><%= property.title %></strong></div>
+                                                                                                    <div class="text-muted" style="font-size:0.9em;">Location: <%= property.location %></div>
+                                                                                                </div>
+                                                                                                <span class="ml-auto badge badge-success"><%= property.status %></span>
+                                                                                            </li>
+                                                                                        <% }); %>
+                                                                                    <% } else { %>
+                                                                                        <li class="list-group-item text-muted">No recent properties.</li>
+                                                                                    <% } %>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <!-- Agent Requests -->
+                                                            <div class="col-lg-4 mb-4">
+                                                                <div class="card shadow h-100">
+                                                                    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                                                                        <h6 class="m-0 font-weight-bold text-primary">Agent Requests</h6>
+                                                                    </div>
+                                                                    <div class="card-body" style="min-height: 250px;">
+                                                                        <ul class="list-group list-group-flush">
+                                                                            <% if (agentRequests && agentRequests.length > 0) { %>
+                                                                                <% agentRequests.forEach(function(agent) { %>
+                                                                                    <li class="list-group-item d-flex align-items-center">
+                                                                                        <span class="badge badge-secondary mr-2" style="font-size:1rem; border-radius:50%; width:32px; height:32px; display:flex; align-items:center; justify-content:center;">
+                                                                                            <%= agent.name ? agent.name.charAt(0).toUpperCase() : 'A' %>
+                                                                                        </span>
+                                                                                        <div>
+                                                                                            <div><strong><%= agent.name %></strong></div>
+                                                                                            <div class="text-muted" style="font-size:0.9em;"><%= agent.email %></div>
+                                                                                        </div>
+                                                                                        <span class="ml-auto badge badge-warning">Pending</span>
+                                                                                    </li>
+                                                                                <% }); %>
+                                                                            <% } else { %>
+                                                                                <li class="list-group-item text-muted">No agent requests.</li>
+                                                                            <% } %>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                        </div>
+                        <!-- /.container-fluid -->
+                    </div>
+                    <!-- End of Main Content -->
+                    <!-- Footer -->
+                    <%- include('../layouts/footer') %>
+                    <!-- End of Footer -->
+                </div>
+                <!-- End of Content Wrapper -->
+            </div>
+            <!-- End of Page Wrapper -->
+            <!-- Scroll to Top Button-->
+            <a class="scroll-to-top rounded" href="#page-top">
+                <i class="fas fa-angle-up"></i>
+            </a>
+            <!-- Bootstrap core JavaScript-->
+            <script src="/vendor/jquery/jquery.min.js"></script>
+            <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+            <!-- Core plugin JavaScript-->
+            <script src="/vendor/jquery-easing/jquery.easing.min.js"></script>
+            <!-- Custom scripts for all pages-->
+            <script src="/js/sb-admin-2.min.js"></script>
+            <!-- Page level plugins -->
+            <script src="/vendor/chart.js/Chart.min.js"></script>
+            <!-- Page level custom scripts -->
+            <script src="/js/demo/chart-area-demo.js"></script>
+            <script src="/js/demo/chart-pie-demo.js"></script>
+        </body>
+
+        </html>

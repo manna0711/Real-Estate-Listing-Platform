@@ -1,0 +1,26 @@
+/* Custom styles for admin dashboard stat cards */
+.admin-stat-card {
+  border-radius: 0.5rem;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  margin-bottom: 1rem;
+}
+.admin-stat-title {
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+.admin-stat-label {
+  font-weight: 500;
+  color: #555;
+}
+.admin-stat-primary { border-top: 6px solid #1976d2; color: #1976d2; }
+.admin-stat-success { border-top: 6px solid #43a047; color: #43a047; }
+.admin-stat-info { border-top: 6px solid #6d4aff; color: #6d4aff; }
+.admin-stat-warning { border-top: 6px solid #ff9800; color: #ff9800; }
+.admin-stat-secondary { border-top: 6px solid #fbc02d; color: #fbc02d; }
+.admin-stat-danger { border-top: 6px solid #d32f2f; color: #d32f2f; }

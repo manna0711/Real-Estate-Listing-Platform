@@ -1,0 +1,29 @@
+{
+  "roles": [
+    {
+      "name": "admin",
+      "permissions": [
+        "manage_users",
+        "manage_properties",
+        "view_all_properties",
+        "delete_any_property"
+      ]
+    },
+    {
+      "name": "agent",
+      "permissions": [
+        "create_property",
+        "update_own_property",
+        "delete_own_property",
+        "view_all_properties"
+      ]
+    },
+    {
+      "name": "buyer",
+      "permissions": [
+        "view_all_properties",
+        "contact_agent"
+      ]
+    }
+  ]
+}
